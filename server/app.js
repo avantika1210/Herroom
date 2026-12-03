@@ -12,7 +12,12 @@ const orderRoutes = require("./routes/orderRoutes");
 
 
 app.use(cors({
-  origin: "https://herroom.vercel.app",
+  origin: [
+    "https://herroom.vercel.app",
+    "http://localhost:5173"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(express.json());
 app.use("/api/auth", authRoutes);
